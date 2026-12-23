@@ -110,9 +110,12 @@ export function ik(rig,limb,target,w=1){
 const cone=(l,r)=>{const g=new T.ConeGeometry(r,l,7);g.translate(0,l/2,0);return g};
 function spike(nk,mat,x,y,z,rx,rz,l,r){const m=new T.Mesh(cone(l,r),mat);m.position.set(x,y,z);m.rotation.set(rx,0,rz);m.castShadow=true;nk.add(m);return m}
 export const LOOK={
-  wataru:{heavy:1,bulk:1.2,scale:1.07,skin:0xd9a07c,pantsC:0xf2f3f0,boot:0x0f8c88,trim:0xd9a62a,hair:0x2f5fd0,brow:'#1d3c8c',smile:1,wrist:0x0f8c88,
-    pants(g,w,h){g.fillStyle='#f4f4f0';g.fillRect(0,0,w,h);const wave=(y,c)=>{g.fillStyle=c;g.beginPath();g.moveTo(0,h);for(let x=0;x<=w;x+=4)g.lineTo(x,y+Math.sin(x/w*Math.PI*8)*9);g.lineTo(w,h);g.fill()};wave(h*.56,'#d9a62a');wave(h*.6,'#0f9c98');wave(h*.76,'#f4f4f0');wave(h*.8,'#0b6f8c')},
-    hairFn(nk,add,m,S,trim){add(S,m,0,.185,-.022,.115,.088,.118);const cap=add(new T.SphereGeometry(1,28,14,0,Math.PI*2,0,Math.PI*.34),m,0,.128,.008,.115,.146,.128);cap.rotation.x=-.2;for(let i=-3;i<=3;i++){spike(nk,m,i*.03,.215,.06-Math.abs(i)*.014,.45-Math.abs(i)*.05,-i*.2,.13,.04);spike(nk,m,i*.032,.225,-.02,-.35,-i*.25,.12,.045);spike(nk,m,i*.03,.17,-.085,-1.5,-i*.22,.1,.04)}}},
+  wataru:{heavy:1,bulk:1.2,scale:1.07,skin:0xd9a07c,pantsC:0x1d3fb8,boot:0xf2f3f0,trim:0xd9a62a,hair:0x2f5fd0,brow:'#1d3c8c',smile:1,wrist:0xf2f3f0,
+    pants(g,w,h){g.fillStyle='#1d3fb8';g.fillRect(0,0,w,h);const wave=(y,c)=>{g.fillStyle=c;g.beginPath();g.moveTo(0,h);for(let x=0;x<=w;x+=4)g.lineTo(x,y+Math.sin(x/w*Math.PI*8)*9);g.lineTo(w,h);g.fill()};wave(h*.56,'#d9a62a');wave(h*.6,'#f4f4f0');wave(h*.76,'#d9a62a');wave(h*.8,'#14297a')},
+    hairFn(nk,add,m,S,trim){add(S,m,0,.185,-.022,.115,.088,.118);const cap=add(new T.SphereGeometry(1,28,14,0,Math.PI*2,0,Math.PI*.34),m,0,.128,.008,.115,.146,.128);cap.rotation.x=-.2;for(let i=-3;i<=3;i++){spike(nk,m,i*.03,.215,.06-Math.abs(i)*.014,.45-Math.abs(i)*.05,-i*.2,.13,.04);spike(nk,m,i*.032,.225,-.02,-.35,-i*.25,.12,.045);spike(nk,m,i*.03,.17,-.085,-1.5,-i*.22,.1,.04)};const hm=new T.MeshStandardMaterial({color:0xfafafa,roughness:.8});
+      const band=new T.Mesh(new T.TorusGeometry(.113,.018,8,40),hm);band.position.set(0,.172,.004);band.rotation.x=Math.PI/2-.12;band.scale.set(1,1.08,1.25);band.castShadow=true;nk.add(band);
+      add(S,hm,0,.158,-.125,.03,.026,.022);
+      for(const d of[-1,1]){const t=add(new T.BoxGeometry(1,1,1),hm,d*.04,.02,-.15,.036,.29,.009);t.rotation.set(.16,0,d*.2)}}},
   nue:{heavy:1,bulk:1.2,scale:1.07,skin:0xcf9a80,pantsC:0x2a1846,boot:0x1b1226,trim:0xe8641b,hair:0x3a2068,brow:'#e8641b',eye:'#ffd02e',flare:.045,wrist:0x2a1846,
     paint(g,cx,ey){g.fillStyle='#3b1c6e';g.fillRect(cx-75,ey-26,150,46);g.fillStyle='#ff8a1e';
       for(const d of[-1,1])for(let i=0;i<3;i++){const y=ey+16+i*15;g.beginPath();g.moveTo(cx+d*78,y-8);g.lineTo(cx+d*(26+i*5),y+4);g.lineTo(cx+d*78,y+5);g.fill()}
@@ -123,8 +126,8 @@ export const LOOK={
       add(S,m,0,.168,-.022,.115,.108,.122);
       const cap=add(new T.SphereGeometry(1,28,14,0,Math.PI*2,0,Math.PI*.35),m,0,.128,.008,.115,.146,.128);cap.rotation.x=-.22;
       for(let i=0;i<9;i++){const a=.55-i*.27,y=.125+Math.cos(a*.9)*.125,z=.008+Math.sin(a)*.11,len=[.2,.27,.31,.32,.31,.29,.26,.23,.2][i];
-        spike(nk,i%3===1?tipM:i%3?m:red,0,y,z,a*.85,0,len,.042);for(const d of[-1,1])spike(nk,(i+d+3)%3?m:red,d*.028,y-.012,z-.012,a*.85-.08,-d*.09,len*.82,.032)}
-      for(let i=-4;i<=4;i++){spike(nk,i%2?m:red,i*.022,.19-Math.abs(i)*.006,-.09,-2.82-(i%2)*.06,i*.035,.37-Math.abs(i)*.018,.03)}
+        spike(nk,i%3===1?tipM:i%3?m:red,0,y,z,a*.85,0,len,.042);for(const d of[-1,1]){spike(nk,(i+d+3)%3?m:red,d*.036,y-.01,z-.01,a*.85-.06,-d*.14,len*.9,.038);spike(nk,i%2?red:tipM,d*.068,y-.028,z-.018,a*.85-.1,-d*.34,len*.7,.032)}}
+      for(let i=-4;i<=4;i++){spike(nk,i%2?m:red,i*.028,.19-Math.abs(i)*.006,-.09,-2.82-(i%2)*.06,i*.035,.37-Math.abs(i)*.018,.03)}
       for(const d of[-1,1]){spike(nk,m,d*.098,.19,-.005,-2.95,d*.05,.24,.022);spike(nk,tipM,d*.04,.245,.085,2.3,d*.5,.13,.016)}},
     extra(J,add,m){const tail=[],mt=m.std(0x5fbf5a,.5),mt2=m.std(0xd9e85a,.5);let par=J.pel;for(let i=0;i<9;i++){const g=new T.Group();g.position.set(0,i?-.075:-.02,i?0:-.14);par.add(g);add(g,m.S,i%2?mt:mt2,0,-.035,0,.034-i*.001,.052,.034-i*.001);tail.push(g);par=g}
       add(par,m.S,mt,0,-.09,.01,.042,.05,.055);J.tail=tail}},
