@@ -1,4 +1,4 @@
-// ローポリのモデル(models/ren.glb)を読みこみ、ゲームの体の関節に合わせて動かす
+// ローポリのモデル(models/*.glb)を読みこみ、ゲームの体の関節に合わせて動かす
 import * as T from '../lib/three.module.min.js';
 const TYPE={5126:Float32Array,5123:Uint16Array,5121:Uint8Array},SIZE={SCALAR:1,VEC3:3,VEC4:4};
 // このゲームの glb 専用の読みこみ（メッシュ1つ・骨17本）
@@ -17,8 +17,9 @@ async function load(url){
 // 骨ごとに「どの関節の、どの位置・向きに合わせるか」
 const TORSO={hips:['pel',0,0,0],spine:['sp',0,.04,0],chest:['sp',0,.18,0],neck:['hd',0,0,-.01],head:['hd',0,.095,0]};
 const LIMB={arm:'a',fore:'e',hand:'h',thigh:'l',shin:'k',foot:'f'};
+const cache={};
 export async function wear(rig,url,scene){
-  const {geo,names,pos}=await load(url),down=new T.Vector3(0,-1,0),links=[];
+  const {geo,names,pos}=await(cache[url]||=load(url)),down=new T.Vector3(0,-1,0),links=[];
   const bones=names.map(name=>{const b=new T.Bone();b.name=name;b.matrixAutoUpdate=b.matrixWorldAutoUpdate=false;return b});
   const inverses=names.map(n=>new T.Matrix4().makeTranslation(-pos[n].x,-pos[n].y,-pos[n].z));
   const mesh=new T.SkinnedMesh(geo,new T.MeshStandardMaterial({vertexColors:true,roughness:.6,flatShading:true}));
@@ -32,7 +33,7 @@ export async function wear(rig,url,scene){
       if(part!=='foot')fix.setFromUnitVectors(pos[seg[1]+q].clone().sub(pos[seg[0]+q]).normalize(),down);
       else off=[0,.04,0]}
     links.push({bone:bones[i],j:rig.J[joint],nj:name==='neck'?rig.J.sp:null,off:new T.Vector3(...off),fix})});
-  for(const c of[...rig.root.children])c.traverse(o=>{if(o.isMesh)o.visible=false});   // もとの体は見えなくする
+  rig.root.traverse(o=>{if(o.isMesh&&!o.userData.keep)o.visible=false});   // もとの体は見えなくする（鵺のしっぽは残す）
   rig.root.add(mesh);
   const p=new T.Vector3(),q=new T.Quaternion(),q2=new T.Quaternion(),s=new T.Vector3().setScalar(rig.scale);
   const sync=()=>{if(!rig.root.visible)return;rig.root.updateWorldMatrix(false,true);

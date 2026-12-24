@@ -129,8 +129,8 @@ export const LOOK={
         spike(nk,i%3===1?tipM:i%3?m:red,0,y,z,a*.85,0,len,.042);for(const d of[-1,1]){spike(nk,(i+d+3)%3?m:red,d*.036,y-.01,z-.01,a*.85-.06,-d*.14,len*.9,.038);spike(nk,i%2?red:tipM,d*.068,y-.028,z-.018,a*.85-.1,-d*.34,len*.7,.032)}}
       for(let i=-4;i<=4;i++){spike(nk,i%2?m:red,i*.028,.19-Math.abs(i)*.006,-.09,-2.82-(i%2)*.06,i*.035,.37-Math.abs(i)*.018,.03)}
       for(const d of[-1,1]){spike(nk,m,d*.098,.19,-.005,-2.95,d*.05,.24,.022);spike(nk,tipM,d*.04,.245,.085,2.3,d*.5,.13,.016)}},
-    extra(J,add,m){const tail=[],mt=m.std(0x5fbf5a,.5),mt2=m.std(0xd9e85a,.5);let par=J.pel;for(let i=0;i<9;i++){const g=new T.Group();g.position.set(0,i?-.075:-.02,i?0:-.14);par.add(g);add(g,m.S,i%2?mt:mt2,0,-.035,0,.034-i*.001,.052,.034-i*.001);tail.push(g);par=g}
-      add(par,m.S,mt,0,-.09,.01,.042,.05,.055);J.tail=tail}},
+    extra(J,add,m){const tail=[],mt=m.std(0x5fbf5a,.5),mt2=m.std(0xd9e85a,.5);let par=J.pel;const low=new T.SphereGeometry(1,7,5);for(let i=0;i<9;i++){const g=new T.Group();g.position.set(0,i?-.075:-.02,i?0:-.14);par.add(g);add(g,low,i%2?mt:mt2,0,-.035,0,.034-i*.001,.052,.034-i*.001).userData.keep=1;tail.push(g);par=g}
+      add(par,low,mt,0,-.09,.01,.042,.05,.055).userData.keep=1;J.tail=tail}},
   gou:{heavy:1,skin:0xb97c58,pantsC:0x7a1f1a,top:0x7a1f1a,boot:0x241c1a,trim:0x2a2624,hair:0x1c1613,brow:'#1c1613',beard:'#2a1c15',bulk:1.34,scale:1.1,pad:1,
     topTex(g,w,h){g.fillStyle='#8a231c';g.fillRect(0,0,w,h);g.fillStyle='#c9b79a';for(let x=0;x<w;x+=64)g.fillRect(x+26,0,12,h)},
     hairFn(nk,add,m,S){for(let i=0;i<6;i++)add(S,m,0,.255-Math.max(0,i-2)*.035,.055-i*.034,.03,.032,.032);}},
