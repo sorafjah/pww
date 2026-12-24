@@ -36,7 +36,7 @@ class Fighter{
 }
 const me=new Fighter(['wataru','nue']),op=new Fighter(['gou','ren']),ref=new Fighter(['ref']);
 // 全員にローポリのモデルを着せる（読みこめないときは、もとの体のまま）
-const dress=(rig,who)=>wear(rig,new URL('../models/'+who+'.glb',import.meta.url).href,scene).catch(e=>console.warn(who+'のモデルを読みこめませんでした',e));
+const dress=(rig,who)=>wear(rig,new URL('../models/'+who+'.glb?v=2',import.meta.url).href,scene).catch(e=>console.warn(who+'のモデルを読みこめませんでした',e));
 [[me,0,'wataru'],[me,1,'nue'],[op,0,'gou'],[op,1,'ren'],[ref,0,'ref']].forEach(([f,i,w])=>dress(f.rigs[i],w));
 const L=k=>IX[k][0];
 function walkPose(f,dt,fwd,side,out){const v=Math.hypot(fwd,side);f.sp=lerp(f.sp,v,Math.min(1,dt*12));f.ph+=dt*(4+f.sp*2.6);const a=out;a.set(S.idle);const k=clamp(f.sp/2.2,0,1),s=Math.sin(f.ph),c=Math.cos(f.ph),sg=fwd>=-.3?1:-1,run=clamp((f.sp-2.4)/2,0,1);
