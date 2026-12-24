@@ -3,10 +3,10 @@ import * as T from '../lib/three.module.min.js';
 const D=Math.PI/180;
 export const TH=.44,SH=.43,UA=.29,FA=.27;
 // ポーズは数値の並び。角度は度。前に上げる＝プラス、外にひらく＝プラス
-const F=[['p',3],['r',3],['sp',3],['hd',3],['aL',3],['eL',1],['aR',3],['eR',1],['lL',3],['kL',1],['lR',3],['kR',1],['fL',1],['fR',1],['g',1]];
+const F=[['p',3],['r',3],['sp',3],['hd',3],['aL',3],['eL',1],['aR',3],['eR',1],['lL',3],['kL',1],['lR',3],['kR',1],['fL',1],['fR',1],['g',1],['wL',2],['wR',2]];
 export const IX={};let n=0;for(const [k,c] of F){IX[k]=[n,c];n+=c}
 export const N=n;
-const DEF={p:[0,.93,0],r:[0,0,0],sp:[0,0,0],hd:[0,0,0],aL:[0,0,12],eL:15,aR:[0,0,12],eR:15,lL:[0,0,4],kL:4,lR:[0,0,4],kR:4,fL:0,fR:0,g:1};
+const DEF={p:[0,.93,0],r:[0,0,0],sp:[0,0,0],hd:[0,0,0],aL:[0,0,12],eL:15,aR:[0,0,12],eR:15,lL:[0,0,4],kL:4,lR:[0,0,4],kR:4,fL:0,fR:0,g:1,wL:[0,0],wR:[0,0]};
 export function P(o,base){const a=base?Float32Array.from(base):new Float32Array(N);
   const s=base?o:{...DEF,...o};
   if(s.a){s.aL=s.aR=s.a}if(s.e!=null)s.eL=s.eR=s.e;if(s.l){s.lL=s.lR=s.l}if(s.k!=null)s.kL=s.kR=s.k;
@@ -81,6 +81,7 @@ export function makeRig(s){
       J.sp.rotation.set(g('sp')*D,g('sp',1)*D,g('sp',2)*D);J.hd.rotation.set(g('hd')*D,g('hd',1)*D,g('hd',2)*D);
       for(const [q,d] of[['L',1],['R',-1]]){
         J['a'+q].rotation.set(-g('a'+q)*D,d*g('a'+q,1)*D,d*g('a'+q,2)*D);J['e'+q].rotation.set(-g('e'+q)*D,0,0);
+        J['h'+q].rotation.set(-g('w'+q)*D,d*g('w'+q,1)*D,0);
         J['l'+q].rotation.set(-g('l'+q)*D,d*g('l'+q,1)*D,d*g('l'+q,2)*D);J['k'+q].rotation.set(g('k'+q)*D,0,0);J['f'+q].rotation.set(g('f'+q)*D,0,0)}
       root.updateWorldMatrix(true,true);
       let m=9;for(const [k,o,r] of pts){v.copy(o).applyMatrix4(J[k].matrixWorld);m=Math.min(m,v.y-r*sc)}

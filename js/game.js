@@ -1,12 +1,12 @@
 // プロレスW 5人版：試合の進行
 import * as T from '../lib/three.module.min.js';
-import {body,ik,IX,N} from './rig.js?v=5';
-import {S,SOLO,PAIR} from './moves.js?v=5';
-import {RUSH} from './moves2.js?v=5';
-import {CH} from './chars.js?v=5';
-import {makeArena,makeWeapon,HALF} from './arena.js?v=5';
-import {Sound} from './audio.js?v=5';
-import {wear} from './model.js?v=5';
+import {body,ik,IX,N} from './rig.js?v=6';
+import {S,SOLO,PAIR} from './moves.js?v=6';
+import {RUSH} from './moves2.js?v=6';
+import {CH} from './chars.js?v=6';
+import {makeArena,makeWeapon,HALF} from './arena.js?v=6';
+import {Sound} from './audio.js?v=6';
+import {wear} from './model.js?v=6';
 const $=i=>document.getElementById(i),clamp=(x,a,b)=>Math.min(b,Math.max(a,x)),lerp=(a,b,t)=>a+(b-a)*t,rnd=(a,b)=>a+Math.random()*(b-a),hyp=Math.hypot,any=a=>a[Math.random()*a.length|0],P=p=>Math.random()<p;
 const V=(x=0,y=0,z=0)=>new T.Vector3(x,y,z),TAU=Math.PI*2,RAD=180/Math.PI,wrap=a=>{a=(a+Math.PI)%TAU;return(a<0?a+TAU:a)-Math.PI};
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,store={get(k,d){try{return JSON.parse(localStorage.getItem('pww5_'+k))??d}catch{return d}},set(k,v){try{localStorage.setItem('pww5_'+k,JSON.stringify(v))}catch{}}};
@@ -142,7 +142,7 @@ function hitOn(f,d,st,o2={}){const o=other(f),at=o.rig.wp('sp',V(0,.32,.12)),[x,
   if(o.guard&&!o2.pierce){hurt(o,d*.2);o.solo('block');Sound.hit(.35);o.vx+=x*1.6;o.vz+=z*1.6;f.cool=Math.max(f.cool,.35);return}
   hurt(o,d,{leg:o2.leg||0,stun:st});impact(at,{s:.03+d*.008,h:.03+d*.006,n:5+d|0});o.vx+=x*1.5;o.vz+=z*1.5;
   if(o.state==='stagger')return;if(o.state==='rush'&&!o2.pierce)return;if(o.stun>=100){stagger(o,2.0);big('ふらついた！')}else o.solo('hit',null,.04)}
-function strike(f){f.combo=f.comboT>0?(f.combo+1)%3:0;f.comboT=.9;const i=f.combo,n=f.c.hit[i],last=i===2;f.solo(n,()=>{if(!connects(f,last?1.55:1.4))return Sound.whoosh();n==='chop'?Sound.chop():Sound.hit(last?1.1:.8);hitOn(f,last?4.4:2.7,last?38:24)});f.adv=clamp(dist()-.85,0,.6)}
+function strike(f){f.combo=f.comboT>0?(f.combo+1)%3:0;f.comboT=.9;const i=f.combo,n=f.c.hit[i],last=i===2;f.solo(n,()=>{if(!connects(f,last?1.55:1.4))return Sound.whoosh();n==='chop'?Sound.chop():Sound.hit(last?1.1:.8);const palm=n.startsWith('shotei');if(palm){Sound.slam(last?.6:.25);if(last){const o=other(f),[x,z]=f.dir();o.vx+=x*1.8;o.vz+=z*1.8}}hitOn(f,last?4.4:2.7,last?38:24)});f.adv=clamp(dist()-.85,0,.6)}
 function kick(f){f.solo(f.c.kick,()=>{if(!connects(f,1.75))return Sound.whoosh();Sound.hit(1.1);Sound.slam(.25);hitOn(f,4.6,32,{leg:f.c.kick==='low'?1:.5})});f.adv=clamp(dist()-1.05,0,.45);f.isKick=1}
 const kicking=o=>o.state==='solo'&&o.mv===o.c.kick&&!o.did;
 function tryGrab(f){const o=other(f);

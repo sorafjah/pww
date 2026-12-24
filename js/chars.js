@@ -6,7 +6,7 @@ export const CH=[
   throws:[['slam','ボディスラム',9],['suplex','雷鳴ブレーンバスター',11],['screw','ドラゴンスクリュー',8]],
   drop:['elbowdrop','稲妻エルボー',5],hold:['four','足4の字固め'],
   sp:{k:'moon',name:'月面ムーンサルト',need:'down'},about:'足をこわして、月面で決める。蹴り足をつかむのもうまい。'},
- {id:'yomi',model:'nue',name:'ヨミ',s:'ヨミ',cry:'黄泉から来た反則王',type:'ヒール',col:'#e8641b',scale:1.06,pow:1,spd:1.04,tgh:1,sta:[4,3,3],heel:1,bgm:1,
+ {id:'yomi',model:'yomi',name:'ヨミ',s:'ヨミ',cry:'黄泉から来た反則王',type:'ヒール',col:'#e8641b',scale:1.06,pow:1,spd:1.04,tgh:1,sta:[4,3,3],heel:1,bgm:1,
   hit:['slash','chop','head'],hitN:['ひっかき','チョップ','頭突き'],kick:'boot',kickN:'前蹴り',
   runA:'lariat',runAN:'ラリアット',runB:'knee',runBN:'ジャンピングニー',
   throws:[['slam','ボディスラム',9],['ddt','奈落DDT',11],['choke','首絞め（反則）',0]],
@@ -24,10 +24,10 @@ export const CH=[
   throws:[['armdrag','一本背負い',9],['backdrop','岩石バックドロップ',12],['screw','ひざ砕き',8]],
   drop:['elbowdrop','ひじ落とし',5],hold:['armbar','腕ひしぎ逆十字'],
   sp:{k:'manji',name:'卍固め',need:'near'},about:'投げと関節技でギブアップをねらう。連打でしめ上げろ。'},
- {id:'thorn',model:'thorn',name:'レッドソーン',s:'ソーン',cry:'空とぶ真紅のトゲ',type:'スピード型',col:'#ff2b36',scale:1.02,pow:.92,spd:1.24,tgh:.9,sta:[3,5,2],
-  hit:['punch','slash','head'],hitN:['パンチ','手刀','トゲ頭突き'],kick:'savate',kickN:'ソバット',
-  runA:'cross',runAN:'フライングクロス',runB:'dropkick',runBN:'ドロップキック',
-  throws:[['armdrag','アームホイップ',8],['ddt','トゲDDT',11],['suplex','ブレーンバスター',10]],
+ {id:'mask',model:'mask',name:'レッドマスク',s:'マスク',cry:'空とぶ赤き覆面',type:'スピード型',col:'#ff2b36',scale:1.02,pow:.92,spd:1.24,tgh:.9,sta:[3,5,2],
+  hit:['shotei','shoteiL','shoteiX'],hitN:['掌底','掌底','踏みこみ掌底'],kick:'savate',kickN:'ソバット',
+  runA:'shotei',runAN:'走りこみ掌底',runB:'dropkick',runBN:'ドロップキック',
+  throws:[['armdrag','アームホイップ',8],['ddt','DDT',11],['suplex','ブレーンバスター',10]],
   drop:['elbowdrop','エルボードロップ',5],hold:null,
-  sp:{k:'spin',name:'紅蓮スピンプレス',need:'down'},about:'とにかく速い。ロープで跳ね返って飛びまくる。'}
+  sp:{k:'spin',name:'紅蓮スピンプレス',need:'down'},about:'掌底で道をひらき、ロープで跳ね返って飛びまくる。'}
 ];
