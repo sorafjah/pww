@@ -17,9 +17,9 @@ button{font:inherit;color:#fff;border:0;cursor:pointer;touch-action:none}button:
 #mash{position:fixed;left:50%;top:60%;width:min(320px,78vw);transform:translateX(-50%);text-align:center;pointer-events:none;font-size:20px;text-shadow:0 2px 4px #000}#mash .bar{height:24px;margin-top:6px}#mash i{background:var(--y);transform-origin:0 0}
 #ring{position:fixed;left:50%;top:50%;pointer-events:none}#ring i,#ring u{position:absolute;border-radius:50%;transform:translate(-50%,-50%)}#ring u{width:92px;height:92px;border:8px solid var(--y)}#ring i{width:92px;height:92px;border:5px solid #fff}
 #stick{position:fixed;width:124px;height:124px;margin:-62px;border-radius:50%;border:3px solid #fff8;background:#0004;pointer-events:none}#stick i{position:absolute;left:50%;top:50%;width:56px;height:56px;margin:-28px;border-radius:50%;background:#fffc}
-#pad{position:fixed;right:calc(14px + env(safe-area-inset-right,0px));bottom:calc(20px + var(--sb));width:206px;height:206px}
+#pad{position:fixed;right:calc(14px + env(safe-area-inset-right,0px));bottom:calc(20px + var(--sb));width:196px;height:196px}
 #pad button{position:absolute;width:92px;height:92px;border-radius:50%;font:400 18px/1.15 "Dela Gothic One";background:#0f7f7be0;border:3px solid #fff}
-#b1{left:0;bottom:0}#b2{right:0;bottom:44px}#b3{left:16px;top:0;background:#93700ee6!important}#pad #b4{left:-108px;bottom:46px;background:#5a2fc0;animation:p .5s infinite alternate}
+#b1{right:104px;bottom:0}#b2{right:0;bottom:0}#b3{right:0;bottom:104px;background:#93700ee6!important}#pad #b4{left:0;top:0;background:#5a2fc0;animation:p .5s infinite alternate}
 .nue #pad button,#pad.nue button{background:#4a2590e6}#pad button.go{background:#e0392f;animation:p .3s infinite alternate}#pad button.off{opacity:.45}#pad button:active{filter:brightness(1.4)}@keyframes p{to{transform:scale(1.12)}}
 #snd{position:fixed;left:12px;bottom:calc(12px + var(--sb));min-height:44px;padding:0 14px;background:#0008;border-radius:8px;font-size:14px;z-index:6}.play #snd{bottom:auto;top:calc(var(--st) + 78px)}
 #title{position:fixed;inset:0;display:flex;flex-direction:column;justify-content:space-between;align-items:center;padding:calc(var(--st) + 5vh) 16px calc(9vh + var(--sb));text-align:center;background:linear-gradient(#0c0a18b0,transparent 32%,transparent 66%,#0c0a18d0)}

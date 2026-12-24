@@ -4,6 +4,7 @@ import {makeRig,LOOK,ik,IX,N,P} from './rig.js';
 import {S,SOLO,PAIR,WIND,LARIAT,DROPKICK} from './moves.js';
 import {makeArena,makeWeapon,HALF} from './arena.js';
 import {Sound} from './audio.js';
+import {wear} from './model.js';
 const $=i=>document.getElementById(i),clamp=(x,a,b)=>Math.min(b,Math.max(a,x)),lerp=(a,b,t)=>a+(b-a)*t,rnd=(a,b)=>a+Math.random()*(b-a);
 const V=(x,y,z)=>new T.Vector3(x,y,z),TAU=Math.PI*2,wrap=a=>{a=(a+Math.PI)%TAU;return (a<0?a+TAU:a)-Math.PI};
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -34,6 +35,8 @@ class Fighter{
   dir(){return[Math.sin(this.yaw),Math.cos(this.yaw)]}
 }
 const me=new Fighter(['wataru','nue']),op=new Fighter(['gou','ren']),ref=new Fighter(['ref']);
+// 迅雷レンはローポリのモデルを着せる（読みこめないときは、もとの体のまま）
+wear(op.rigs[1],new URL('../models/ren.glb',import.meta.url),scene).catch(e=>console.warn('レンのモデルを読みこめませんでした',e));
 const L=k=>IX[k][0];
 function walkPose(f,dt,fwd,side,out){const v=Math.hypot(fwd,side);f.sp=lerp(f.sp,v,Math.min(1,dt*12));f.ph+=dt*(4+f.sp*2.6);const a=out;a.set(S.idle);const k=clamp(f.sp/2.2,0,1),s=Math.sin(f.ph),c=Math.cos(f.ph),sg=fwd>=-.3?1:-1,run=clamp((f.sp-2.4)/2,0,1);
   const lf=30+run*26;a[L('lL')]=lerp(a[L('lL')],10+s*lf*sg,k);a[L('lR')]=lerp(a[L('lR')],10-s*lf*sg,k);a[L('kL')]=lerp(a[L('kL')],22+Math.max(0,c*sg)*(46+run*30),k);a[L('kR')]=lerp(a[L('kR')],22+Math.max(0,-c*sg)*(46+run*30),k);a[L('fL')]=a[L('fR')]=lerp(-10,0,k);
