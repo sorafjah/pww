@@ -36,7 +36,7 @@ class Fighter{
 }
 const me=new Fighter(['wataru','nue']),op=new Fighter(['gou','ren']),ref=new Fighter(['ref']);
 // 全員にローポリのモデルを着せる（読みこめないときは、もとの体のまま）
-const dress=(rig,who)=>wear(rig,new URL('../models/'+who+'.glb?v=2',import.meta.url).href,scene).catch(e=>console.warn(who+'のモデルを読みこめませんでした',e));
+const dress=(rig,who)=>wear(rig,new URL('../models/'+who+'.glb?v=3',import.meta.url).href,scene).catch(e=>console.warn(who+'のモデルを読みこめませんでした',e));
 [[me,0,'wataru'],[me,1,'nue'],[op,0,'gou'],[op,1,'ren'],[ref,0,'ref']].forEach(([f,i,w])=>dress(f.rigs[i],w));
 const L=k=>IX[k][0];
 function walkPose(f,dt,fwd,side,out){const v=Math.hypot(fwd,side);f.sp=lerp(f.sp,v,Math.min(1,dt*12));f.ph+=dt*(4+f.sp*2.6);const a=out;a.set(S.idle);const k=clamp(f.sp/2.2,0,1),s=Math.sin(f.ph),c=Math.cos(f.ph),sg=fwd>=-.3?1:-1,run=clamp((f.sp-2.4)/2,0,1);
@@ -236,7 +236,7 @@ function refStep(dt){if(ref.state==='idle'&&G.mode==='fight'&&!clip){const mx=(m
   // 技の近くにいたら離れる
   if(clip&&ref.state==='idle'){const dx=ref.x-clip.cs.x,dz=ref.z-clip.cs.z,d=Math.hypot(dx,dz)||1;if(d<2.3){ref.x=clamp(ref.x+dx/d*dt*3,-2.75,2.75);ref.z=clamp(ref.z+dz/d*dt*3,-2.75,2.75)}}}
 // タイトル：表と裏が背中合わせで「W」
-const titleP=new Float32Array(N);function titlePose(){titleP.set(S.w);titleP[L('sp')]+=Math.sin(time*2)*1.5;titleP[L('hd')]=-6;return titleP}
+const titleP=new Float32Array(N);function titlePose(){titleP.set(S.w);titleP[L('sp')]+=Math.sin(time*2)*1.5;titleP[L('hd')]=14;return titleP}
 let nueT=null;
 function title(){G={mode:'title'};seq=[];clip=null;dropWeapon();document.body.classList.remove('nue','play');if(!nueT){nueT=new Fighter(['nue']);dress(nueT.rig,'nue')}
   op.rig.root.visible=false;ref.rig.root.visible=false;nueT.rig.root.visible=true;me.look(0);me.x=-.56;me.z=0;me.yaw=.22;me.cur.set(S.w);me.set('t');nueT.x=.56;nueT.z=-.1;nueT.yaw=-.22;nueT.cur.set(S.w);
