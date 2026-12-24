@@ -4,5 +4,6 @@
 
 https://sorafjah.github.io/pww/
 
+- 対戦相手：岩鉄ゴウ（パワー型）／迅雷レン（スピード型）
 - 3D描画: three.js (MIT License)
 - キャラクター・曲・効果音はこのゲーム用のオリジナルです。

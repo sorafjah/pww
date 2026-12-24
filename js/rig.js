@@ -31,7 +31,7 @@ function faceTex(s){return cv(512,256,(g,w,h)=>{
 
 export function makeRig(s){
   const b=s.bulk||1, root=new T.Group(), J={}, tip={};
-  const std=(c,r=.6,o={})=>new T.MeshStandardMaterial({color:c,roughness:r,...o});
+  const std=(c,r=.6,o={})=>new T.MeshStandardMaterial({color:c,roughness:r,flatShading:!!s.flat,...o});
   const skin=std(s.skin,.52), pants=std(s.pants?0xffffff:s.pantsC,.62,s.pants?{map:cv(128,256,s.pants)}:{}), boot=std(s.boot,.45), trim=std(s.trim,.5), hair=std(s.hair,.75), top=s.top?std(s.top,.7,s.topTex?{map:cv(256,128,s.topTex),color:0xffffff}:{}):skin;
   const add=(par,geo,mat,x=0,y=0,z=0,sx=1,sy=1,sz=1)=>{const m=new T.Mesh(geo,mat);m.position.set(x,y,z);m.scale.set(sx,sy,sz);m.castShadow=true;par.add(m);return m};
   const node=(k,par,x,y,z,ord)=>{const g=new T.Group();g.position.set(x,y,z);if(ord)g.rotation.order=ord;par.add(g);J[k]=g;return g};
@@ -134,6 +134,13 @@ export const LOOK={
   gou:{heavy:1,skin:0xb97c58,pantsC:0x7a1f1a,top:0x7a1f1a,boot:0x241c1a,trim:0x2a2624,hair:0x1c1613,brow:'#1c1613',beard:'#2a1c15',bulk:1.34,scale:1.1,pad:1,
     topTex(g,w,h){g.fillStyle='#8a231c';g.fillRect(0,0,w,h);g.fillStyle='#c9b79a';for(let x=0;x<w;x+=64)g.fillRect(x+26,0,12,h)},
     hairFn(nk,add,m,S){for(let i=0;i<6;i++)add(S,m,0,.255-Math.max(0,i-2)*.035,.055-i*.034,.03,.032,.032);}},
+  ren:{heavy:1,bulk:1.12,scale:1.04,flat:1,pad:1,skin:0xd9925f,pantsC:0x1f2a6b,boot:0xe8e6ee,trim:0xffc21a,hair:0xf2f0e6,brow:'#8d93a3',eye:'#1c2a5c',wrist:0xf6f3ea,
+    pants(g,w,h){g.fillStyle='#1f2a6b';g.fillRect(0,0,w,h);g.fillStyle='#ffc21a';
+      for(const x of[32,96]){g.beginPath();[[8,30],[-18,128],[-2,128],[-14,226],[20,104],[3,104],[20,30]].forEach(([a,b],i)=>g[i?'lineTo':'moveTo'](x+a,b));g.fill()}},
+    hairFn(nk,add,m,S){const m2=new T.MeshStandardMaterial({color:0xc9d3dc,roughness:.7,flatShading:true});
+      add(S,m,0,.178,-.028,.114,.098,.116);
+      const cap=add(new T.SphereGeometry(1,14,8,0,Math.PI*2,0,Math.PI*.34),m,0,.128,.008,.115,.146,.128);cap.rotation.x=-.22;
+      for(let i=-2;i<=2;i++){spike(nk,m,i*.035,.235-Math.abs(i)*.012,.065,-.25,-i*.28,.11,.036);spike(nk,i%2?m2:m,i*.042,.24-Math.abs(i)*.018,.005,-.85,-i*.3,.14,.042);spike(nk,m,i*.042,.205-Math.abs(i)*.016,-.07,-1.45,-i*.28,.14,.042);spike(nk,i%2?m:m2,i*.038,.14,-.095,-2.05,-i*.25,.12,.038)}}},
   ref:{skin:0xdcae8c,pantsC:0x1d1d22,top:0xffffff,sleeve:1,boot:0x18181b,trim:0x111114,hair:0x3a2a20,brow:'#3a2a20',bulk:.88,scale:.95,
     topTex(g,w,h){g.fillStyle='#f4f4f0';g.fillRect(0,0,w,h);g.fillStyle='#3a3f4a';for(let x=0;x<w;x+=32)g.fillRect(x,0,14,h)},
     hairFn(nk,add,m,S){add(S,m,0,.17,-.02,.116,.1,.12)}}

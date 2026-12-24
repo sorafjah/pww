@@ -15,7 +15,7 @@
 <canvas id="c" aria-label="プロレスのリング"></canvas>
 <div id="hud" hidden>
   <div id="bars"><div class="side me"><b id="myname">天城ワタル</b><div class="bar"><i id="hpA"></i></div><div class="bar sm"><i id="spA"></i></div></div>
-  <div class="side op"><b>岩鉄ゴウ</b><div class="bar"><i id="hpB"></i></div><div class="leg">足のダメージ <span id="leg"></span></div></div></div>
+  <div class="side op"><b id="opname">岩鉄ゴウ</b><div class="bar"><i id="hpB"></i></div><div class="leg">足のダメージ <span id="leg"></span></div></div></div>
   <p id="hint" role="status"></p><p id="foul" hidden></p>
   <div id="warn" hidden></div>
 </div>
@@ -26,10 +26,10 @@
 <div id="pad" hidden><button id="b3" class="sp">ポーズ</button><button id="b1">打つ</button><button id="b2">つかむ</button><button id="b4" hidden>覚醒</button></div>
 <button id="snd" aria-label="音">音 オン</button>
 <section id="title"><div class="tt"><h1>プロレス<em><s>W</s><s>W</s></em></h1><p>ふたつの顔を持つ男、リングへ。</p></div>
-  <div class="tb"><button id="go">試合開始</button><button id="how" class="ghost">遊び方</button></div></section>
+  <div class="tb"><div id="pick" role="group" aria-label="対戦相手"><span>対戦相手</span><button data-o="0" aria-pressed="true">岩鉄ゴウ<small>パワー型</small></button><button data-o="1" aria-pressed="false">迅雷レン<small>スピード型</small></button></div><button id="go">試合開始</button><button id="how" class="ghost">遊び方</button></div></section>
 <section id="help" hidden><div class="card"><h2>遊び方</h2>
 <dl><dt class="y">黄色の「！」</dt><dd>キックが来る。<b>つかむ</b>で足を取って、ドラゴンスクリュー！</dd>
-<dt class="r">赤の「！！」</dt><dd>突進が来る。スティックで<b>横によける</b>。</dd>
+<dt class="r">赤の「！！」</dt><dd>突進やドロップキックが来る。スティックで<b>横によける</b>。</dd>
 <dt>相手が倒れた</dt><dd><b>打つ</b>でエルボー、<b>つかむ</b>で足4の字。</dd>
 <dt>ヒザをついた</dt><dd><b>打つ</b>で閃光ひざ蹴り！</dd>
 <dt>ポーズ</dt><dd>ゲージがたまる。満タンで相手が倒れていたら<b>月面</b>ムーンサルト！</dd>
