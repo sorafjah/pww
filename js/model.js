@@ -15,7 +15,7 @@ async function load(url){
   return{geo,names:joints.map(i=>g.nodes[i].name),pos}}
 
 // 骨ごとに「どの関節の、どの位置・向きに合わせるか」
-const TORSO={hips:['pel',0,0,0],spine:['sp',0,.04,0],chest:['sp',0,.18,0],neck:['hd',0,0,-.01],head:['hd',0,.077,0]};
+const TORSO={hips:['pel',0,0,0],spine:['sp',0,.04,0],chest:['sp',0,.18,0],neck:['hd',0,-.04,-.01],head:['hd',0,.005,0]};
 const LIMB={arm:'a',fore:'e',hand:'h',thigh:'l',shin:'k',foot:'f'};
 const cache={};
 export async function wear(rig,url,scene){
