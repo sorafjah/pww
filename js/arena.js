@@ -27,12 +27,19 @@ export function makeArena(scene){
   const post=new T.MeshStandardMaterial({color:0x8d95a8,metalness:.6,roughness:.35}),pads=[0x0f9c98,0x4a2590];
   for(const [i,x,z] of[[0,1,1],[1,1,-1],[0,-1,-1],[1,-1,1]]){const p=new T.Mesh(new T.CylinderGeometry(.06,.06,2.5,12),post);p.position.set(x*3.22,.15,z*3.22);p.castShadow=true;scene.add(p);
     const q=new T.Mesh(new T.BoxGeometry(.2,1.0,.2),new T.MeshStandardMaterial({color:pads[i],roughness:.6}));q.position.set(x*3.1,.82,z*3.1);q.rotation.y=Math.PI/4;q.castShadow=true;scene.add(q)}
-  const ropes=[];const rc=[0xf4f4f0,0xf2c230,0xf4f4f0];
-  for(let k=0;k<3;k++)for(let i=0;i<4;i++){const m=new T.Mesh(new T.CylinderGeometry(.02,.02,6.2,8),new T.MeshStandardMaterial({color:rc[k],roughness:.5,transparent:true}));const a=i*Math.PI/2;m.rotation.order='YXZ';m.rotation.set(0,a,Math.PI/2);m.position.set(Math.sin(a)*3.1,.45+k*.4,Math.cos(a)*3.1);m.userData.n=[Math.sin(a),Math.cos(a)];scene.add(m);ropes.push(m)}
-  up.ropes=p=>{for(const r of ropes){const o=p.x*r.userData.n[0]+p.z*r.userData.n[1]>2.9?.22:1;r.material.opacity=o}}
+  const ropes=[],rc=[0xf4f4f0,0xf2c230,0xf4f4f0],bend=[0,1,2,3].map(()=>({at:0,d:0,v:0,on:0}));
+  for(let k=0;k<3;k++)for(let i=0;i<4;i++){const geo=new T.CylinderGeometry(.02,.02,6.2,6,20,true),m=new T.Mesh(geo,new T.MeshStandardMaterial({color:rc[k],roughness:.5,transparent:true}));const a=i*Math.PI/2;geo.rotateZ(Math.PI/2);m.rotation.y=a;m.position.set(Math.sin(a)*3.1,.45+k*.4,Math.cos(a)*3.1);m.frustumCulled=false;m.userData={n:[Math.sin(a),Math.cos(a)],i,k,b:geo.attributes.position.array.slice()};scene.add(m);ropes.push(m)}
+  up.ropes=p=>{for(const r of ropes){const o=p.x*r.userData.n[0]+p.z*r.userData.n[1]>2.9?.22:1;r.material.opacity=o}};
+  // ロープのしなり：side=どの辺か、at=辺の上の位置
+  up.push=(x,z,d)=>{const s=Math.abs(x)>Math.abs(z)?(x>0?1:3):(z>0?0:2),b=bend[s];b.at=[x,-z,-x,z][s];b.d=d;b.v=0;b.on=1};
+  up.ropeStep=dt=>{for(let i=0;i<4;i++){const b=bend[i];if(!b.on)continue;b.v+=(-b.d*420-b.v*9)*dt;b.d+=b.v*dt;if(Math.abs(b.d)<.002&&Math.abs(b.v)<.05){b.on=0;b.d=0}
+    for(const m of ropes){if(m.userData.i!==i)continue;const o=m.userData.b,q=m.geometry.attributes.position;for(let j=0;j<o.length;j+=3){const x=o[j],w=x<b.at?(x+3.1)/(b.at+3.1):(3.1-x)/(3.1-b.at);q.array[j+2]=o[j+2]+b.d*w*(m.userData.k===0?.6:1)}q.needsUpdate=true}}};
+  // 場外の柵
+  const fm=new T.MeshStandardMaterial({color:0x23284a,roughness:.6}),ft=new T.MeshStandardMaterial({color:0x8d95a8,metalness:.5,roughness:.4});
+  for(let i=0;i<4;i++){const a=i*Math.PI/2,g=new T.Group();for(const x of i===2?[-3.6,3.6]:[0]){const w=i===2?4:11;const f=new T.Mesh(new T.BoxGeometry(w,.72,.08),fm);f.position.set(x,-.74,0);const t=new T.Mesh(new T.BoxGeometry(w,.06,.12),ft);t.position.set(x,-.36,0);g.add(f,t)}g.position.set(Math.sin(a)*5.5,0,Math.cos(a)*5.5);g.rotation.y=a;scene.add(g)}
   // 観客
   const body=new T.CapsuleGeometry(.24,.42,3,8),hd=new T.SphereGeometry(.16,10,8),st=new T.BoxGeometry(.05,.34,.05);
-  const list=[];for(let row=0;row<7;row++){const R=6.4+row*1.15,nn=Math.floor(R*2*Math.PI/.78);for(let i=0;i<nn;i++){const a=i/nn*6.283+row*.3;const x=Math.sin(a)*R,z=Math.cos(a)*R;if(Math.abs(x)<1.7&&z<0)continue;list.push([x,-.72+row*.36,z,Math.random()*6.28,Math.random()])}}
+  const list=[];for(let row=0;row<7;row++){const R=7.9+row*1.15,nn=Math.floor(R*2*Math.PI/.78);for(let i=0;i<nn;i++){const a=i/nn*6.283+row*.3;const x=Math.sin(a)*R,z=Math.cos(a)*R;if(Math.abs(x)<1.7&&z<0)continue;list.push([x,-.72+row*.36,z,Math.random()*6.28,Math.random()])}}
   const N=list.length,im=new T.InstancedMesh(body,new T.MeshLambertMaterial(),N),ih=new T.InstancedMesh(hd,new T.MeshLambertMaterial(),N),is=new T.InstancedMesh(st,new T.MeshBasicMaterial(),N);
   const pal=[0x2f3a66,0x4a3565,0x6b2f45,0x2b5560,0x55506e,0x3b3b55],sk=[0xb98a70,0x9c7058,0xc59a80],pen=[0x35e0d8,0xb07bff,0xffd24a];const co=new T.Color();
   list.forEach((l,i)=>{im.setColorAt(i,co.set(pal[i*7%6]));ih.setColorAt(i,co.set(sk[i%3]));is.setColorAt(i,co.set(pen[i*5%3]))});
@@ -54,6 +61,5 @@ export function makeArena(scene){
 export function makeWeapon(k){const g=new T.Group(),m=(c,me=0)=>new T.MeshStandardMaterial({color:c,roughness:.4,metalness:me});const a=(geo,mat,x,y,z,rx=0,rz=0)=>{const o=new T.Mesh(geo,mat);o.position.set(x,y,z);o.rotation.set(rx,0,rz);o.castShadow=true;g.add(o)};
   if(k==='椅子'){const s=m(0x9aa3b5,.6),c=m(0x2456a8);for(const x of[-.19,.19])a(new T.CylinderGeometry(.014,.014,.85),s,x,-.4,0);a(new T.BoxGeometry(.38,.2,.03),c,0,-.12,0);a(new T.BoxGeometry(.38,.36,.035),c,0,-.5,.03)}
   else if(k==='ゴング'){a(new T.SphereGeometry(.17,20,10,0,7,0,1.6),m(0xe0b23a,.75),0,-.2,.05,1.57);a(new T.BoxGeometry(.3,.42,.05),m(0x5c3a22),0,-.2,0)}
-  else if(k==='くさり'){for(let i=0;i<11;i++)a(new T.TorusGeometry(.038,.013,6,12),m(0xb9c0cf,.8),0,-i*.058,0,0,0),g.children[i].rotation.y=i%2?1.57:0}
-  else{const w=m(0xfaf6ea);for(let i=-3;i<=3;i++)a(new T.BoxGeometry(.065,.75,.012),w,i*.05,-.48,0,0,i*.07);a(new T.CylinderGeometry(.03,.03,.2),m(0xd23a3a),0,-.05,0)}
+  else{const s=m(0xd5dbe6,.85);a(new T.CylinderGeometry(.014,.011,.2,6),s,0,-.12,0);a(new T.BoxGeometry(.075,.02,.016),s,0,-.23,0);for(const x of[-.03,-.01,.01,.03])a(new T.CylinderGeometry(.005,.004,.1,5),s,x,-.29,0)}
   return g}

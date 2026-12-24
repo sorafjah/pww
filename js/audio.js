@@ -21,6 +21,8 @@ export const Sound={
   bell(n=1){if(!ac)return;for(let i=0;i<n;i++)for(const [f,g] of[[820,.3],[1230,.2],[2110,.12],[2790,.07]])tn(f,ac.currentTime+i*.28,1.6,g,'sine',sfx)},
   mist(){if(ac){nz(.8,3800,.35,sfx,'highpass');th(60,40,.8,.4)}},
   clang(){if(ac)for(const f of[620,1490,2330,3170])tn(f,ac.currentTime,.4,.13,'triangle',sfx)},
+  rope(){if(ac){th(210,70,.22,.5);nz(.12,1200,.25,sfx,'bandpass')}},
+  boo(){if(ac){for(const f of[150,172,196])tn(f,ac.currentTime+Math.random()*.1,1.1,.05,'sawtooth',sfx);nz(1.1,420,.3,sfx,'bandpass')}},
   ui(){if(ac){tn(660,ac.currentTime,.1,.12,'triangle',sfx);tn(990,ac.currentTime+.06,.14,.12,'triangle',sfx)}},
   warn(r){if(ac){tn(r?440:880,ac.currentTime,.12,.16,'square',sfx);r&&tn(440,ac.currentTime+.15,.12,.16,'square',sfx)}},
   morph(){if(!ac)return;const t=ac.currentTime;for(let i=0;i<9;i++)taiko(t+i*(.17-i*.011),.25+i*.07,sfx);taiko(t+1.3,1.3,sfx)},

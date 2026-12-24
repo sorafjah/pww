@@ -106,42 +106,5 @@ export function ik(rig,limb,target,w=1){
   B.setFromMatrixPosition(m.matrixWorld);C.setFromMatrixPosition(e.matrixWorld);
   turn(m,C.clone().sub(B).normalize(),G.sub(B).normalize())}
 
-// ---- 選手の見た目（すべてこのゲームのためのオリジナル） ----
-const cone=(l,r)=>{const g=new T.ConeGeometry(r,l,7);g.translate(0,l/2,0);return g};
-function spike(nk,mat,x,y,z,rx,rz,l,r){const m=new T.Mesh(cone(l,r),mat);m.position.set(x,y,z);m.rotation.set(rx,0,rz);m.castShadow=true;nk.add(m);return m}
-export const LOOK={
-  wataru:{heavy:1,bulk:1.2,scale:1.07,skin:0xd9a07c,pantsC:0x1d3fb8,boot:0xf2f3f0,trim:0xd9a62a,hair:0x2f5fd0,brow:'#1d3c8c',smile:1,wrist:0xf2f3f0,
-    pants(g,w,h){g.fillStyle='#1d3fb8';g.fillRect(0,0,w,h);const wave=(y,c)=>{g.fillStyle=c;g.beginPath();g.moveTo(0,h);for(let x=0;x<=w;x+=4)g.lineTo(x,y+Math.sin(x/w*Math.PI*8)*9);g.lineTo(w,h);g.fill()};wave(h*.56,'#d9a62a');wave(h*.6,'#f4f4f0');wave(h*.76,'#d9a62a');wave(h*.8,'#14297a')},
-    hairFn(nk,add,m,S,trim){add(S,m,0,.185,-.022,.115,.088,.118);const cap=add(new T.SphereGeometry(1,28,14,0,Math.PI*2,0,Math.PI*.34),m,0,.128,.008,.115,.146,.128);cap.rotation.x=-.2;for(let i=-3;i<=3;i++){spike(nk,m,i*.03,.215,.06-Math.abs(i)*.014,.45-Math.abs(i)*.05,-i*.2,.13,.04);spike(nk,m,i*.032,.225,-.02,-.35,-i*.25,.12,.045);spike(nk,m,i*.03,.17,-.085,-1.5,-i*.22,.1,.04)};const hm=new T.MeshStandardMaterial({color:0xfafafa,roughness:.8});
-      const band=new T.Mesh(new T.TorusGeometry(.113,.018,8,40),hm);band.position.set(0,.172,.004);band.rotation.x=Math.PI/2-.12;band.scale.set(1,1.08,1.25);band.castShadow=true;nk.add(band);
-      add(S,hm,0,.158,-.125,.03,.026,.022);
-      for(const d of[-1,1]){const t=add(new T.BoxGeometry(1,1,1),hm,d*.04,.02,-.15,.036,.29,.009);t.rotation.set(.16,0,d*.2)}}},
-  nue:{heavy:1,bulk:1.2,scale:1.07,skin:0xcf9a80,pantsC:0x2a1846,boot:0x1b1226,trim:0xe8641b,hair:0x3a2068,brow:'#e8641b',eye:'#ffd02e',flare:.045,wrist:0x2a1846,
-    paint(g,cx,ey){g.fillStyle='#3b1c6e';g.fillRect(cx-75,ey-26,150,46);g.fillStyle='#ff8a1e';
-      for(const d of[-1,1])for(let i=0;i<3;i++){const y=ey+16+i*15;g.beginPath();g.moveTo(cx+d*78,y-8);g.lineTo(cx+d*(26+i*5),y+4);g.lineTo(cx+d*78,y+5);g.fill()}
-      g.beginPath();g.moveTo(cx-9,ey-60);g.lineTo(cx+9,ey-60);g.lineTo(cx,ey+6);g.fill();
-      for(const d of[-1,1]){g.beginPath();g.moveTo(cx+d*18,ey-62);g.lineTo(cx+d*34,ey-62);g.lineTo(cx+d*17,ey-24);g.fill()}},
-    pants(g,w,h){g.fillStyle='#2a1846';g.fillRect(0,0,w,h);g.fillStyle='#e8641b';for(let y=6;y<h;y+=34)for(const x of[0,64]){g.beginPath();g.moveTo(x,y);g.quadraticCurveTo(x+24,y+20,x+46,y+6);g.quadraticCurveTo(x+26,y+9,x,y-9);g.fill()}},
-    hairFn(nk,add,m,S){const tipM=new T.MeshStandardMaterial({color:0xe8641b,roughness:.7}),red=new T.MeshStandardMaterial({color:0xb0246a,roughness:.7});
-      add(S,m,0,.168,-.022,.115,.108,.122);
-      const cap=add(new T.SphereGeometry(1,28,14,0,Math.PI*2,0,Math.PI*.35),m,0,.128,.008,.115,.146,.128);cap.rotation.x=-.22;
-      for(let i=0;i<9;i++){const a=.55-i*.27,y=.125+Math.cos(a*.9)*.125,z=.008+Math.sin(a)*.11,len=[.2,.27,.31,.32,.31,.29,.26,.23,.2][i];
-        spike(nk,i%3===1?tipM:i%3?m:red,0,y,z,a*.85,0,len,.042);for(const d of[-1,1]){spike(nk,(i+d+3)%3?m:red,d*.036,y-.01,z-.01,a*.85-.06,-d*.14,len*.9,.038);spike(nk,i%2?red:tipM,d*.068,y-.028,z-.018,a*.85-.1,-d*.34,len*.7,.032)}}
-      for(let i=-4;i<=4;i++){spike(nk,i%2?m:red,i*.028,.19-Math.abs(i)*.006,-.09,-2.82-(i%2)*.06,i*.035,.37-Math.abs(i)*.018,.03)}
-      for(const d of[-1,1]){spike(nk,m,d*.098,.19,-.005,-2.95,d*.05,.24,.022);spike(nk,tipM,d*.04,.245,.085,2.3,d*.5,.13,.016)}},
-    extra(J,add,m){const tail=[],mt=m.std(0x5fbf5a,.5),mt2=m.std(0xd9e85a,.5);let par=J.pel;const low=new T.SphereGeometry(1,7,5);for(let i=0;i<9;i++){const g=new T.Group();g.position.set(0,i?-.075:-.02,i?0:-.14);par.add(g);add(g,low,i%2?mt:mt2,0,-.035,0,.034-i*.001,.052,.034-i*.001).userData.keep=1;tail.push(g);par=g}
-      add(par,low,mt,0,-.09,.01,.042,.05,.055).userData.keep=1;J.tail=tail}},
-  gou:{heavy:1,skin:0xb97c58,pantsC:0x7a1f1a,top:0x7a1f1a,boot:0x241c1a,trim:0x2a2624,hair:0x1c1613,brow:'#1c1613',beard:'#2a1c15',bulk:1.34,scale:1.1,pad:1,
-    topTex(g,w,h){g.fillStyle='#8a231c';g.fillRect(0,0,w,h);g.fillStyle='#c9b79a';for(let x=0;x<w;x+=64)g.fillRect(x+26,0,12,h)},
-    hairFn(nk,add,m,S){for(let i=0;i<6;i++)add(S,m,0,.255-Math.max(0,i-2)*.035,.055-i*.034,.03,.032,.032);}},
-  ren:{heavy:1,bulk:1.12,scale:1.04,flat:1,pad:1,skin:0xd9925f,pantsC:0x1f2a6b,boot:0xe8e6ee,trim:0xffc21a,hair:0xf2f0e6,brow:'#8d93a3',eye:'#1c2a5c',wrist:0xf6f3ea,
-    pants(g,w,h){g.fillStyle='#1f2a6b';g.fillRect(0,0,w,h);g.fillStyle='#ffc21a';
-      for(const x of[32,96]){g.beginPath();[[8,30],[-18,128],[-2,128],[-14,226],[20,104],[3,104],[20,30]].forEach(([a,b],i)=>g[i?'lineTo':'moveTo'](x+a,b));g.fill()}},
-    hairFn(nk,add,m,S){const m2=new T.MeshStandardMaterial({color:0xc9d3dc,roughness:.7,flatShading:true});
-      add(S,m,0,.178,-.028,.114,.098,.116);
-      const cap=add(new T.SphereGeometry(1,14,8,0,Math.PI*2,0,Math.PI*.34),m,0,.128,.008,.115,.146,.128);cap.rotation.x=-.22;
-      for(let i=-2;i<=2;i++){spike(nk,m,i*.035,.235-Math.abs(i)*.012,.065,-.25,-i*.28,.11,.036);spike(nk,i%2?m2:m,i*.042,.24-Math.abs(i)*.018,.005,-.85,-i*.3,.14,.042);spike(nk,m,i*.042,.205-Math.abs(i)*.016,-.07,-1.45,-i*.28,.14,.042);spike(nk,i%2?m:m2,i*.038,.14,-.095,-2.05,-i*.25,.12,.038)}}},
-  ref:{skin:0xdcae8c,pantsC:0x1d1d22,top:0xffffff,sleeve:1,boot:0x18181b,trim:0x111114,hair:0x3a2a20,brow:'#3a2a20',bulk:.88,scale:.95,
-    topTex(g,w,h){g.fillStyle='#f4f4f0';g.fillRect(0,0,w,h);g.fillStyle='#3a3f4a';for(let x=0;x<w;x+=32)g.fillRect(x,0,14,h)},
-    hairFn(nk,add,m,S){add(S,m,0,.17,-.02,.116,.1,.12)}}
-};
+// 関節の土台。見た目は models/*.glb をかぶせる
+export const body=(scale=1,bulk=1.2)=>makeRig({heavy:1,bulk,scale,skin:0xd9a07c,pantsC:0x222233,boot:0x111111,trim:0x888888,hair:0x222222,brow:'#222'});

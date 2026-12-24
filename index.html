@@ -1,21 +1,21 @@
 <!DOCTYPE html>
 <html lang="ja"><head><meta charset="utf-8"><title>プロレスW</title>
-<meta name="claude:search" content="スマホで遊ぶ3Dプロレスゲームの試作。表の顔「天城ワタル」と裏の顔「鵺」、ふたつの顔を持つオリジナルレスラーを動かし、足をつかんで投げる切り返し、足4の字、ムーンサルト、霧の技で戦う1試合。スティックと3つのボタンで操作する。">
+<meta name="claude:search" content="スマホで遊ぶ3Dプロレスゲーム。KJ、ヨミ、牛島ゴウタ、鬼塚テツジ、レッドソーンの5人のオリジナルレスラーから選んで1対1で戦う。スティックを2回はじいてダッシュ、ロープの反動、つかんで投げる、関節技、必殺技、場外の凶器がある。">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<meta name="description" content="ふたつの顔を持つオリジナルレスラーの3Dプロレスゲーム。スマホで遊べます。">
+<meta name="description" content="5人のオリジナルレスラーから選んで戦う3Dプロレスゲーム。スマホで遊べます。">
 <meta property="og:title" content="プロレスW">
-<meta property="og:description" content="表と裏、ふたつの顔を持つ男。ドラゴンスクリュー、4の字固め、ムーンサルトで戦う3Dプロレスゲーム。">
+<meta property="og:description" content="5人のレスラーから選んで戦う3Dプロレスゲーム。ダッシュ、ロープの反動、場外の凶器、空中殺法。">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://sorafjah.github.io/pww/">
 <meta property="og:image" content="https://sorafjah.github.io/pww/ogp.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=BIZ+UDPGothic:wght@400;700&display=swap">
-<link rel="stylesheet" href="style.css"></head><body>
+<link rel="stylesheet" href="style.css?v=5"></head><body>
 <canvas id="c" aria-label="プロレスのリング"></canvas>
 <div id="hud" hidden>
-  <div id="bars"><div class="side me"><b id="myname">天城ワタル</b><div class="bar"><i id="hpA"></i></div><div class="bar sm"><i id="spA"></i></div></div>
-  <div class="side op"><b id="opname">岩鉄ゴウ</b><div class="bar"><i id="hpB"></i></div><div class="leg">足のダメージ <span id="leg"></span></div></div></div>
+  <div id="bars"><div class="side me"><b id="nA"></b><div class="bar"><i id="hpA"></i></div><div class="bar sm"><i id="spA"></i></div></div>
+  <div class="side op"><b id="nB"></b><div class="bar"><i id="hpB"></i></div><div class="bar sm"><i id="spB"></i></div></div></div>
   <p id="hint" role="status"></p><p id="foul" hidden></p>
   <div id="warn" hidden></div>
 </div>
@@ -23,17 +23,23 @@
 <div id="mash" hidden><b id="mt"></b><div class="bar"><i id="mb"></i></div></div>
 <div id="ring" hidden><i></i><u></u></div>
 <div id="stick" hidden><i></i></div>
-<div id="pad" hidden><button id="b3" class="sp">ポーズ</button><button id="b1">打つ</button><button id="b2">つかむ</button><button id="b4" hidden>覚醒</button></div>
+<div id="pad" hidden><button id="b4" hidden>必殺</button><button id="b3">蹴る</button><button id="b1">打つ</button><button id="b2">つかむ</button></div>
 <button id="snd" aria-label="音">音 オン</button>
-<section id="title"><div class="tt"><h1>プロレス<em><s>W</s><s>W</s></em></h1><p>ふたつの顔を持つ男、リングへ。</p></div>
-  <div class="tb"><div id="pick" role="group" aria-label="対戦相手"><span>対戦相手</span><button data-o="0" aria-pressed="true">岩鉄ゴウ<small>パワー型</small></button><button data-o="1" aria-pressed="false">迅雷レン<small>スピード型</small></button></div><button id="go">試合開始</button><button id="how" class="ghost">遊び方</button></div></section>
+<section id="title"><div class="tt"><h1>プロレス<em><s>W</s><s>W</s></em></h1><p>5人の男、リングへ。</p></div>
+  <div class="tb"><button id="go">選手をえらぶ</button><button id="how" class="ghost">遊び方</button></div></section>
+<section id="pick" hidden><p id="ph"></p><div class="pp"><div class="pi"><small id="pc"></small><h2 id="pn"></h2><div id="ps"></div><p id="pa"></p><b id="px"></b></div>
+  <div id="chips" role="group" aria-label="選手"></div><div id="lv" role="group" aria-label="相手の強さ" hidden></div>
+  <div class="tb"><button id="back" class="ghost">もどる</button><button id="ok2"></button></div></div></section>
 <section id="help" hidden><div class="card"><h2>遊び方</h2>
-<dl><dt class="y">黄色の「！」</dt><dd>キックが来る。<b>つかむ</b>で足を取って、ドラゴンスクリュー！</dd>
-<dt class="r">赤の「！！」</dt><dd>突進やドロップキックが来る。スティックで<b>横によける</b>。</dd>
-<dt>相手が倒れた</dt><dd><b>打つ</b>でエルボー、<b>つかむ</b>で足4の字。</dd>
-<dt>ヒザをついた</dt><dd><b>打つ</b>で閃光ひざ蹴り！</dd>
-<dt>ポーズ</dt><dd>ゲージがたまる。満タンで相手が倒れていたら<b>月面</b>ムーンサルト！</dd>
-<dt class="n">ピンチになったら</dt><dd>体力がへるか3カウントを返されたら、<b>覚醒</b>で裏の顔「鵺」に。霧と、リングのはしで<b>つかむ</b>と凶器。反則5つで負け。</dd></dl>
+<dl><dt>打つ・蹴る</dt><dd>当て続けると相手がふらつく。</dd>
+<dt>つかむ</dt><dd>組んだら、3つのボタンで技をえらぶ。<b>スティックを倒すとロープに振れる</b>。</dd>
+<dt>2回はじく</dt><dd>スティックを同じ方向に2回で<b>ダッシュ</b>。ロープまで走ると跳ね返って、技が強くなる。走りながら「打つ」「蹴る」。</dd>
+<dt>相手が倒れた</dt><dd>追い打ちか「フォール」。3カウントで勝ち。</dd>
+<dt class="y">黄色の「！」</dt><dd>蹴りが来る。<b>つかむ</b>で足を取れる。</dd>
+<dt class="r">赤の「！！」</dt><dd>走って来る。よけるか、打ちかえす。</dd>
+<dt>後ろに倒す</dt><dd>相手と反対へ倒している間はガード。</dd>
+<dt>必殺</dt><dd>黄色いゲージがたまったら使える。</dd>
+<dt class="n">ヨミだけの技</dt><dd>毒霧。ロープ際で「つかむ」と<b>場外</b>へ出て凶器をえらべる。反則5つか場外10カウントで負け。</dd></dl>
 <button id="ok">わかった</button></div></section>
-<section id="end" hidden><div class="ec"><h2 id="et"></h2><p id="es"></p><button id="again">もう1試合</button><button id="totitle" class="ghost">タイトルへ</button></div></section>
-<script type="module" src="js/game.js"></script></body></html>
+<section id="end" hidden><div class="ec"><h2 id="et"></h2><p id="es"></p><button id="again">もう1試合</button><button id="repick" class="ghost">選手をえらぶ</button><button id="totitle" class="ghost">タイトルへ</button></div></section>
+<script type="module" src="js/game.js?v=5"></script></body></html>
